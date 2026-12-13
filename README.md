@@ -1,50 +1,150 @@
-# LIFEBridge AI — Emergency Intelligence & Response Coordination
+# LIFEBridge AI
 
-LIFEBridge AI is an AI-powered emergency intelligence and response coordination platform that helps coordinators triage unstructured multimodal emergency reports (text in English/Hindi, photos, and audio), classify urgency, generate safety-first action plans, discover verified emergency resources, and export structured reports.
+**AI-Powered Emergency Incident Analysis and Response Planning**
 
-## Architecture
+LIFEBridge AI is a prototype platform designed to help emergency coordinators organize incident reports, understand potential risks, plan safer responses, and manage emergency resources.
 
-```
-React + Vite + TypeScript (Vercel)
-   │  Firebase Auth ID Token (Bearer)
-   ▼
-Node.js + Express + TypeScript (Render)
-   ├── /api/incidents  ──► Zod Validation ──► Firestore / Storage
-   ├── /api/incidents/:id/analyze ──► @google/genai (Gemini Multimodal)
-   ├── /api/resources  ──► Firestore (Verified vs Unverified)
-   └── /api/reports    ──► Analytics & JSON/PDF Export
-```
+It accepts incident information in English or Hindi, including text, images, and audio, and uses Google Gemini to produce structured analysis.
+
+## Features
+
+- Incident reporting and management
+- AI-powered analysis of text, images, and audio
+- English and Hindi language support
+- Structured urgency and hazard assessment
+- AI-assisted action planning
+- Emergency resource management and verification workflow
+- Firebase Authentication and role-based access
+- Incident reports and analytics
+- JSON and PDF report exports
+- Interactive maps using Leaflet and OpenStreetMap
+- Responsive desktop and mobile interface
 
 ## Technology Stack
-- **Frontend**: React, Vite, TypeScript, Tailwind CSS v4, React Router, Recharts, Lucide React
-- **Backend**: Node.js, Express, TypeScript, Zod, Multer
-- **AI**: Google Gemini API (`@google/genai`) with strict Zod output validation
-- **Cloud**: Firebase Authentication, Cloud Firestore, Firebase Storage
-- **Maps**: Google Maps Platform (with graceful fallback when unconfigured)
 
-## Setup & Environment Variables
-1. Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`.
-2. Configure `GEMINI_API_KEY`, `GEMINI_MODEL`, and Firebase Admin credentials in `backend/.env`.
-3. Configure `VITE_API_BASE_URL`, `VITE_FIREBASE_*`, and optional `VITE_GOOGLE_MAPS_API_KEY` in `frontend/.env`.
-4. Deploy `firestore.rules`, `storage.rules`, and `firestore.indexes.json` to Firebase.
+| Area | Technologies |
+|---|---|
+| Frontend | React, Vite, TypeScript, Tailwind CSS |
+| Backend | Node.js, Express, TypeScript |
+| AI | Google Gemini API |
+| Database | Firebase Cloud Firestore |
+| Authentication | Firebase Authentication |
+| Evidence Uploads | Filestack |
+| Maps | Leaflet, OpenStreetMap |
+| Validation | Zod |
+| Charts | Recharts |
 
-## Running Locally
-```powershell
-# Backend
-cd backend; npm install; npm run dev
+## Project Structure
 
-# Frontend
-cd frontend; npm install; npm run dev
+```text
+LIFEBridge-AI/
+├── backend/ 
+├── frontend/
+├── firestore.rules
+├── firestore.indexes.json
+├── storage.rules
+├── render.yaml
+└── README.md
 ```
 
-## Three-Minute Demo Script (Fictional Demo Incident)
-1. **Problem**: During floods or disasters, coordinators receive fragmented text, photos, and voice notes in multiple languages.
-2. **Submit Incident**: Open **Report an Incident**, click **Load Flood Scenario**, and click **Analyze with Gemini AI**.
-3. **Structured Triage**: View **AI Incident Analysis** showing `CRITICAL` urgency, confidence, hazards, missing information, and the AI-generated disclaimer.
-4. **Action Plan**: Open **AI Action Planner** to track immediate actions, next steps, and actions to avoid.
-5. **Resource Finder**: Open **Resource Finder** to see `VERIFIED OFFICIAL` agencies separated from `UNVERIFIED LISTING` community entries, with source URLs and timestamps.
-6. **Analytics & Export**: Open **Reports & Analytics** to view aggregated metrics and export JSON/PDF reports.
+## Getting Started
 
-## Known Limitations
-- Live Gemini, Firebase, and Google Maps integrations require valid API keys/credentials in `.env`.
-- In `NODE_ENV=development` without Firebase credentials, the backend uses an in-memory repository; `NODE_ENV=production` strictly requires Firebase credentials.
+### Prerequisites
+
+- Node.js and npm
+- Firebase project
+- Google Gemini API key
+- Filestack credentials
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sillajayaprakash/LIFEBridge-AI.git
+cd LIFEBridge-AI
+```
+
+### 2. Configure the backend
+
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
+
+Configure the required backend environment variables locally.
+
+### 3. Configure the frontend
+
+```powershell
+Copy-Item frontend/.env.example frontend/.env
+```
+
+Configure Firebase web settings and the backend API URL.
+
+### 4. Start the backend
+
+```powershell
+cd backend
+npm install
+npm run dev
+```
+
+### 5. Start the frontend
+
+Open another terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite.
+
+## Build Verification
+
+Backend:
+
+```powershell
+cd backend
+npm run build
+```
+
+Frontend:
+
+```powershell
+cd frontend
+npm run build
+```
+
+## Demo Workflow
+
+1. Sign in using an authorized account.
+2. Submit an incident using text or supporting evidence.
+3. Run AI analysis.
+4. Review urgency, hazards, and missing information.
+5. Open the Action Planner to review response tasks.
+6. Visit Resource Finder to review resource verification status.
+7. Explore Reports & Analytics and export reports.
+
+## Firebase Configuration
+
+The repository includes:
+
+- `firestore.rules` — Firestore security rules.
+- `firestore.indexes.json` — Firestore index definitions.
+- `storage.rules` — Firebase Storage security rules for use if Storage is configured.
+
+The current evidence-upload workflow uses Filestack rather than Firebase Storage.
+
+## Safety and Limitations
+
+- AI-generated analysis is advisory and may contain errors.
+- Human review is required before taking action.
+- Resource verification requires checking the original source.
+- The application does not automatically dispatch responders or contact emergency services.
+- Do not upload sensitive personal information or confidential evidence into a demonstration environment.
+- Never commit API keys, passwords, `.env` files, or Firebase service-account credentials.
+- This is a prototype and has not been certified or operationally validated for real-world emergency response.
+
+## Repository
+
+[GitHub – LIFEBridge AI](https://github.com/sillajayaprakash/LIFEBridge-AI)
